@@ -1,0 +1,20 @@
+[project]
+name = "gmail-test-automation-playwright"
+version = "0.1.0"
+description = "Playwright Python conversion of the Selenium web Gmail signup test automation."
+requires-python = ">=3.11"
+dependencies = [
+  "allure-pytest==2.13.2",
+  "pytest==8.3.5",
+  "pytest-playwright==0.7.0",
+  "ruff==0.11.7",
+]
+
+[tool.pytest.ini_options]
+addopts = "-s -v"
+testpaths = ["tests/run/web"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
