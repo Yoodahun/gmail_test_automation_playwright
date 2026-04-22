@@ -5,10 +5,19 @@ from tests.suite.suite_gmail_signup import SuiteGmailSignUp
 
 
 class TestGoogleSignUpHappyCase:
+    """
+    Gmail 회원가입 기본 정상 플로우를 검증하는 테스트 클래스입니다.
+    """
+
     def test_google_sign_up_happycase(self):
         """
-        보안문자 입력화면까지 가는 기본 happy test입니다.
-        각 step별로 assert가 있습니다.
+        Gmail 회원가입 기본 정상 플로우가 추가 정보 확인 화면까지 이어지는지 검증합니다.
+
+        Args:
+            없음
+
+        Returns:
+            None: suite step 내부 assertion으로 검증하며 값을 반환하지 않습니다.
         """
         google_home_page = GmailHomePage(self.page)
         google_login_page = GoogleLoginPage(self.page)

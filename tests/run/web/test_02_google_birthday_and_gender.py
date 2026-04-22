@@ -43,6 +43,15 @@ BIRTHDAY_AND_GENDER_CASES = [
 
 
 def _open_birthday_and_gender_step(page):
+    """
+    Gmail 홈에서 Google 회원가입 기본 정보 입력 화면까지 이동합니다.
+
+    Args:
+        page (Page): 현재 테스트에서 사용하는 Playwright Page 객체입니다.
+
+    Returns:
+        GoogleSignUpPage: 기본 정보 입력 화면까지 이동한 뒤 사용할 Google 회원가입 페이지 객체입니다.
+    """
     google_home_page = GmailHomePage(page)
     google_login_page = GoogleLoginPage(page)
     google_signup_page = GoogleSignUpPage(page)
@@ -55,6 +64,18 @@ def _open_birthday_and_gender_step(page):
 
 
 def _input_birth_fields(google_signup_page, year, month, day):
+    """
+    생년월일 테스트 데이터에 따라 연도, 월, 일 필드를 입력합니다.
+
+    Args:
+        google_signup_page (GoogleSignUpPage): 생년월일 필드를 조작할 Google 회원가입 페이지 객체입니다.
+        year (str | None): 연도 필드에 입력할 문자열이며 None이면 기본 정상값을 입력합니다.
+        month (str | None): 월 드롭다운에서 선택할 문자열이며 None이면 기본 정상값을 선택합니다.
+        day (str | None): 일 필드에 입력할 문자열이며 None이면 기본 정상값을 입력합니다.
+
+    Returns:
+        None: 생년월일 입력 동작만 수행하고 값을 반환하지 않습니다.
+    """
     if year is None:
         google_signup_page.input_year()
     else:
@@ -113,6 +134,28 @@ class Test02GoogleBirthdayAndGender:
         custom_gender_expected,
         next_title,
     ):
+        """
+        생년월일/성별 조합별 에러 메시지와 다음 단계 이동 여부를 검증합니다.
+
+        Args:
+            case_name (str): parametrized 테스트 케이스를 식별하는 이름입니다.
+            year (str | None): 연도 입력값이며 None이면 기본 정상값을 사용합니다.
+            month (str | None): 월 선택값이며 None이면 기본 정상값을 사용합니다.
+            day (str | None): 일 입력값이며 None이면 기본 정상값을 사용합니다.
+            gender (str): 성별 드롭다운에서 선택할 표시 텍스트입니다.
+            custom_gender (str): 맞춤 성별 선택 시 입력할 사용자 정의 성별 문자열입니다.
+            gender_pronoun (str): 맞춤 성별 선택 시 선택할 호칭 표시 텍스트입니다.
+            date_message (str | None): 생년월일 에러 영역에서 기대하는 부분 문자열입니다.
+            date_expected (bool): 생년월일 기대 메시지가 표시되어야 하면 True, 아니면 False입니다.
+            gender_message (str | None): 성별 또는 호칭 에러 영역에서 기대하는 부분 문자열입니다.
+            gender_expected (bool): 성별 기대 메시지가 표시되어야 하면 True, 아니면 False입니다.
+            custom_gender_message (str | None): 맞춤 성별 입력 에러 영역에서 기대하는 부분 문자열입니다.
+            custom_gender_expected (bool): 맞춤 성별 기대 메시지가 표시되어야 하면 True, 아니면 False입니다.
+            next_title (str | None): 다음 단계 이동을 검증할 때 기대하는 화면 제목입니다.
+
+        Returns:
+            None: assertion으로 검증하며 값을 반환하지 않습니다.
+        """
         google_signup_page = _open_birthday_and_gender_step(self.page)
 
         google_signup_page.check_title_text("기본 정보")

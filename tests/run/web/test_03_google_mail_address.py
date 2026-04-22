@@ -12,6 +12,15 @@ class Test03GoogleMailAddress:
     """
 
     def _open_mail_address_page(self):
+        """
+        Gmail 홈에서 Google 회원가입 Gmail 주소 입력 화면까지 이동합니다.
+
+        Args:
+            없음
+
+        Returns:
+            GoogleSignUpPage: Gmail 주소 입력 화면까지 이동한 뒤 사용할 Google 회원가입 페이지 객체입니다.
+        """
         google_home_page = GmailHomePage(self.page)
         google_login_page = GoogleLoginPage(self.page)
         google_signup_page = GoogleSignUpPage(self.page)
@@ -46,7 +55,15 @@ class Test03GoogleMailAddress:
     )
     def test_mail_address_validation(self, mail_address, expected_text, expected_result):
         """
-        Gmail 주소 입력값에 대한 검증 케이스들
+        Gmail 주소 입력값에 따른 에러 메시지 표시 여부를 검증합니다.
+
+        Args:
+            mail_address (str): Gmail 주소 입력 필드에 입력할 테스트 문자열입니다.
+            expected_text (str): Gmail 주소 에러 영역에서 기대하는 부분 문자열입니다.
+            expected_result (bool): 기대 메시지가 표시되어야 하면 True, 표시되지 않아야 하면 False입니다.
+
+        Returns:
+            None: assertion으로 검증하며 값을 반환하지 않습니다.
         """
         google_signup_page = self._open_mail_address_page()
 
