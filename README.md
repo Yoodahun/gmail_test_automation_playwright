@@ -25,3 +25,20 @@ pytest tests/run/web/test_google_signup_happycase.py --headed --alluredir=./repo
 ```
 
 Use pytest-playwright options such as `--headed`, `--browser chromium`, and `--tracing retain-on-failure`.
+
+## Verification
+
+Latest local verification:
+
+```bash
+python -m compileall src tests
+ruff check .
+pytest --collect-only -q
+pytest tests/run/web/test_google_signup_happycase.py --browser chromium --alluredir=./report --color=no
+```
+
+Result:
+
+- 77 tests collected.
+- Happy path smoke test passed.
+- Full 77-test execution was not run because it is a long live Google signup flow.
