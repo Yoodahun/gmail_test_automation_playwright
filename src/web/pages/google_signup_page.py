@@ -84,7 +84,7 @@ class GoogleSignUpPage(BasePage):
 
     def create_my_gmail_address(self, mail_address: str):
         time.sleep(0.3)
-        self._click(self.locator.LABEL_CREATE_MY_GMAIL_ADDRESS, force=True)
+        self.page.get_by_text("내 Gmail 주소 만들기", exact=True).click()
         self._input(self.locator.INPUT_GMAIL_ADDRESS_FIELD, mail_address)
 
     def input_pasword_and_password_again(self, password):

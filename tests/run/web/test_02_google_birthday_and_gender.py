@@ -27,7 +27,7 @@ BIRTHDAY_AND_GENDER_CASES = [
     ("pairwise_3", "", "", "", "맞춤", "가나다", "", "생년월일을 정확히 입력해 주세요.", True, "호칭을 선택", True, "자신을 가장 잘 나타내는 성별을 알려주세요", False, None),
     ("pairwise_4", "", "", "", "공개 안함", "", "", "생년월일을 정확히 입력해 주세요.", True, "호칭을 선택", False, None, False, None),
     ("pairwise_6", None, "", None, "공개 안함", "", "", "생년월일을 정확히 입력해 주세요.", True, "호칭을 선택", False, None, False, None),
-    ("pairwise_8", None, None, None, "남자", "", "", "생년월일을 정확히 입력해 주세요.", True, "호칭을 선택", False, None, False, None),
+    ("pairwise_8", "", None, None, "남자", "", "", "생년월일을 정확히 입력해 주세요.", True, "호칭을 선택", False, None, False, None),
     ("pairwise_9", None, "", None, "맞춤", "", "여자", "생년월일을 정확히 입력해 주세요.", True, "호칭을 선택", False, "자신을 가장 잘 나타내는 성별을 알려주세요", True, None),
     ("pairwise_10", None, None, "", "여자", "", "", "생년월일을 정확히 입력해 주세요.", True, "호칭을 선택", False, None, False, None),
     ("pairwise_11", None, None, "", "맞춤", "가나다", "남자", "생년월일을 정확히 입력해 주세요.", True, "호칭을 선택", False, "자신을 가장 잘 나타내는 성별을 알려주세요", False, None),
@@ -37,8 +37,8 @@ BIRTHDAY_AND_GENDER_CASES = [
     ("pairwise_15", None, "", None, "여자", "", "", "생년월일을 정확히 입력해 주세요.", True, "호칭을 선택", False, None, False, None),
     ("no_input_birthday_and_gender", "", "", "", "", "", "", "정확히 입력해 주세요.", True, "성별을 선택", True, None, False, None),
     ("no_input_birthday_and_custom_gender", "", "", "", "맞춤", "", "", "정확히 입력해 주세요.", True, "호칭을 선택", True, "자신을 가장 잘 나타내는 성별을 알려주세요", True, None),
-    ("custom_gender_character_and_no_input_genderpronoun_and_birthday", None, None, None, "맞춤", "가나다", "", "생년월일을 정확히 입력", True, "호칭을 선택", True, "자신을 가장 잘 나타내는 성별을 알려주세요", False, None),
-    ("custom_gender_pronoun_and_other_no_input", None, None, None, "맞춤", "", "기타", "생년월일을 정확히 입력", True, "호칭을 선택", False, "자신을 가장 잘 나타내는 성별을 알려주세요", True, None),
+    ("custom_gender_character_and_no_input_genderpronoun_and_birthday", "", "", "", "맞춤", "가나다", "", "생년월일을 정확히 입력", True, "호칭을 선택", True, "자신을 가장 잘 나타내는 성별을 알려주세요", False, None),
+    ("custom_gender_pronoun_and_other_no_input", "", "", "", "맞춤", "", "남자", "생년월일을 정확히 입력", True, "호칭을 선택", False, "자신을 가장 잘 나타내는 성별을 알려주세요", True, None),
 ]
 
 

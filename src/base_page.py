@@ -45,7 +45,10 @@ class BasePage:
         self.logger.info("text : %s", text)
         return text
 
-    def _input(self, locator: LocatorSpec, text: str) -> None:
+    def _input(self, locator: LocatorSpec, text: str, force: bool = False) -> None:
+        if force:
+            self._find_element(locator).fill(text, force=True, timeout=self._timeout_ms)
+            return
         self._find_element_for_wait(locator).fill(text)
 
     def _click(self, locator: LocatorSpec, force: bool = False) -> None:

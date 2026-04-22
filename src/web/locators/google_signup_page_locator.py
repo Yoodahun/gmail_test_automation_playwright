@@ -16,7 +16,7 @@ class GoogleSignUpPageLocator:
 
     LABEL_CREATE_MY_GMAIL_ADDRESS = (
         "xpath",
-        '//div[contains(@id, "selection") and contains(text(), "Gmail 주소 만들기")]',
+        '//*[normalize-space()="내 Gmail 주소 만들기"]',
     )
     INPUT_GMAIL_ADDRESS_FIELD = ("name", "Username")
     ADDRESS_ERROR_MESSAGE = ("xpath", '//div[contains(@class, "Ekjuhf") and contains(@class, "Jj6Lae") and @jsname="B34EJ"]')
